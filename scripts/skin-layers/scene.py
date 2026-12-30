@@ -7,7 +7,7 @@ import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np
 import kf
-from kf import K, text, rect, ellipse, image, precomp, Comp, text_width
+from kf import K, text, rect, ellipse, image, precomp, footage, Comp, text_width
 import icons
 import assets as AS
 
@@ -25,7 +25,11 @@ P = AS.paths()
 VO = {1: 0.35, 2: 4.70, 3: 8.45, 4: 12.85, 5: 17.05, 6: 21.20, 7: 26.75}
 VO_LEN = {1: 3.50, 2: 2.64, 3: 3.53, 4: 3.11, 5: 3.03, 6: 4.28, 7: 0.73}
 SC = {"intro": 0.0, "l1": 4.45, "l2": 8.25, "l3": 12.65, "l4": 16.85, "plan": 20.95, "save": 26.30, "logo": 28.75}
-TOTAL = 32.2
+OUTRO = HERE + "/outro/reels_outro_last.mp4"      # user's outro «ريلز خاتمة اخر نسخه» (5.07 s, silent)
+OUTRO_PINK = (234, 153, 188)
+OUTRO_LEN = 5.067
+FRAME = A + "templates/frame-9x16.png"
+TOTAL = 28.75 + 0.55 + OUTRO_LEN
 FOCUS = [SC["l1"], SC["l2"], SC["l3"], SC["l4"]]      # when band i becomes the lit one
 FOCUS_END = SC["plan"]
 
@@ -288,21 +292,17 @@ def build():
                 op=fade(tf, b, 0.25, 0.4), scale=[K(tf, 70, 70, 30), K(tf + 0.35, 112, 60, 60), K(tf + 0.65, 100, 60, 60)]))
     line(C, "احفظوه", [("احفظوه", PINK)], 150, 1260, VO[7] - 0.1, b, fin=0.5)
 
-    # ---- logo end (no booking, no website, no contact)
+    # ---- brand contact frame (logo, booking, socials, WhatsApp) over everything until the outro
+    C.add(image("قالب التواصل (إطار بالديرما)", FRAME, pos=[540, 960], outp=SC["logo"] + 0.75))
+    # ---- end: pink circle wipe in the outro's own pink, then the user's outro clip
     a = SC["logo"]
-    C.add(ellipse("الختام - دائرة وردية", 40, fill=PINK, pos=[540, 960], inp=a, outp=TOTAL,
-                  size=[K(a, [40, 40], 70, 30), K(a + 0.75, [2400, 2400], 85, 35)]))
-    tr = a + 0.45
-    C.add(image("الختام - شعار الوردة", P["ros"], pos=[K(tr, [540, 860], 85, 35), K(tr + 1.1, [540, 820], 85, 35)], inp=tr, outp=TOTAL,
-                scale=[K(tr, 30, 85, 35), K(tr + 1.1, 48, 85, 35)], rot=[K(tr, -110, 85, 35), K(tr + 1.3, 0, 85, 35)],
-                op=[K(tr, 0), K(tr + 0.45, 100)]))
-    tw = tr + 0.75
-    C.add(image("الختام - الاسم", P["wm"], pos=[K(tw, [540, 1190], 85, 35), K(tw + 0.8, [540, 1160], 85, 35)], scale=31, inp=tw, outp=TOTAL,
-                op=[K(tw, 0, 85, 35), K(tw + 0.7, 100, 85, 35)], blur=[K(tw, 8), K(tw + 0.6, 0)]))
+    C.add(ellipse("الختام - دائرة وردية", 40, fill=OUTRO_PINK, pos=[540, 960], inp=a, outp=a + 0.75,
+                  size=[K(a, [40, 40], 70, 30), K(a + 0.7, [2400, 2400], 85, 35)]))
+    C.add(footage("الخاتمة (ريلز خاتمة اخر نسخه)", OUTRO, start=a + 0.55, inp=a + 0.55, outp=TOTAL))
 
     C.markers = [(0, "هوك: جلدكم طبقات + الطبقات بتنزل"), (2.15, "الطبقات بتضوي من فوق لتحت"), (SC["l1"], "01 السطح"),
                  (SC["l2"], "02 الأدمة السطحية"), (SC["l3"], "03 الأعمق"), (SC["l4"], "04 تحت الجلد"), (SC["plan"], "كل شخص إله خطة"),
-                 (VO[6] + 2.5, "التقييم أول خطوة"), (SC["save"], "احفظوه"), (SC["logo"], "الختام: الشعار")]
+                 (VO[6] + 2.5, "التقييم أول خطوة"), (SC["save"], "احفظوه"), (SC["logo"], "دائرة وردية"), (SC["logo"] + 0.55, "الخاتمة")]
     return C
 
 def frame_at(C, t):

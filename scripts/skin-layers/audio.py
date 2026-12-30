@@ -95,8 +95,10 @@ for Ly in layers(C, "علامة صح"): put(norm(pop(1100)), Ly.inp + 0.1, 0.09)
 put(norm(pop(880)), S.VO[7] + 0.1, 0.16); put(norm(chime(1568, 1.2)), S.VO[7] + 0.15, 0.06)
 # logo: circle wipe + rosette shimmer
 put(WH, S.SC["logo"] - 0.1, 0.22)
-put(norm(air(1.6, 4000, 12000, 1.0)), S.SC["logo"] + 0.45, 0.08)
-for j, f in enumerate((523, 659, 784, 1046)): put(norm(chime(f, 2.4)), S.SC["logo"] + 0.6 + j * 0.09, 0.05)
+OS = S.SC["logo"] + 0.55                      # outro clip start: rosette spins in, wordmark at ~1 s
+put(norm(air(1.2, 4000, 12000, 1.0)), OS, 0.08)
+for j, f in enumerate((523, 659, 784, 1046)): put(norm(chime(f, 2.4)), OS + 0.55 + j * 0.09, 0.05)
+put(norm(air(1.0, 5000, 12000, 1.5)), OS + 0.9, 0.05)
 
 sfx = np.stack([L, R], 1)
 
